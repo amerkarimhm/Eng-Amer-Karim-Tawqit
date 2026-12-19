@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>توقيت — الوقت في كل المدن وفروق التوقيت ومحوّل اللحظة | Eng Amer Karim · AK125</title>
+<meta name="description" content="شوف الوقت الحالي في أي مدينة، والفرق عن القاهرة، والتوقيت الصيفي، وحوّل وقت معيّن من مدينة لمدينة تانية بنفس اللحظة.">
+<meta name="author" content="Eng Amer Karim">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Eng Amer Karim","identifier":"AK125","url":"https://eng-amer-karim.vercel.app/","sameAs":["https://github.com/amerkarimhm","https://www.youtube.com/@Elfolazy","https://www.instagram.com/amer_karim181","https://cv-amer.vercel.app/"]}
+</script>
+<style>
+  :root{
+    --bg:#070a12; --bg2:#0c1220; --card:#101828; --card2:#172033;
+    --line:rgba(255,196,107,.16); --line2:rgba(255,255,255,.08);
+    --amber:#ffc46b; --amber2:#ffe1ac; --sky:#7cc4ff; --mint:#7ce8c2; --rose:#ff9aa8;
+    --txt:#eef3fa; --dim:#9fb0c4; --r:18px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(1000px 520px at 84% -10%, rgba(124,196,255,.14), transparent 62%),
+      radial-gradient(900px 480px at 6% 6%, rgba(255,196,107,.10), transparent 60%),
+      var(--bg);
+    color:var(--txt);font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic",system-ui,-apple-system,sans-serif;
+    line-height:1.75;-webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--amber2);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+
+  header.site{position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);
+    background:linear-gradient(180deg,rgba(7,10,18,.95),rgba(7,10,18,.72));border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;gap:14px;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;white-space:nowrap}
+  .ak{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+    background:linear-gradient(145deg,var(--amber),#b8862f);color:#1a1206;font-weight:900;font-size:14px;
+    box-shadow:0 6px 18px rgba(255,196,107,.22)}
+  .brand .nm{font-size:15px;font-weight:700}
+  .brand .id{font-size:12px;color:var(--amber2);font-weight:600;opacity:.9}
+  nav.main{display:flex;gap:4px;margin-inline-start:auto;flex-wrap:wrap}
+  nav.main a{color:var(--dim);font-size:14px;padding:8px 12px;border-radius:11px;border:1px solid transparent}
+  nav.main a:hover{color:var(--txt);background:rgba(255,255,255,.05);text-decoration:none}
+  .snd{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--dim);font-family:inherit;
+    background:rgba(255,255,255,.04);border:1px solid var(--line2);padding:7px 12px;border-radius:12px;cursor:pointer}
+  .snd[aria-pressed="true"]{color:var(--mint);border-color:rgba(124,232,194,.45);background:rgba(124,232,194,.10)}
+  .dot{width:8px;height:8px;border-radius:50%;background:#66748a}
+  .snd[aria-pressed="true"] .dot{background:var(--mint);box-shadow:0 0 10px var(--mint)}
+
+  .hero{border-bottom:1px solid var(--line)}
+  .hero-in{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:center;padding:44px 0 40px}
+  .kicker{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--amber2);
+    border:1px solid var(--line);background:rgba(255,196,107,.07);padding:5px 12px;border-radius:999px}
+  h1{font-size:clamp(30px,5vw,50px);line-height:1.25;margin:14px 0 10px;letter-spacing:-.5px}
+  h1 span{color:var(--sky)}
+  .lead{color:var(--dim);font-size:16.5px;max-width:52ch;margin:0 0 18px}
+  .stats{display:flex;gap:10px;flex-wrap:wrap}
+  .stat{background:rgba(255,255,255,.03);border:1px solid var(--line2);border-radius:14px;padding:9px 14px;min-width:118px}
+  .stat b{display:block;font-size:19px;color:var(--amber2);font-variant-numeric:tabular-nums}
+  .stat span{font-size:12px;color:var(--dim)}
+
+  .scene{position:relative;height:340px;border-radius:26px;overflow:hidden;
+    background:radial-gradient(120% 90% at 50% 0%, #17233a, #060911 72%);border:1px solid var(--line2);
+    display:grid;place-items:center}
+  .scene svg{width:min(280px,78%);height:auto}
+  #hHour,#hMin,#hSec{transform-box:fill-box;transform-origin:50% 100%}
+  .scene-cap{position:absolute;bottom:12px;inset-inline-start:14px;font-size:12.5px;color:#cfe0f5;
+    background:rgba(4,7,14,.7);border:1px solid var(--line2);padding:6px 11px;border-radius:10px}
+  .city-badge{position:absolute;top:12px;inset-inline-end:14px;font-size:13px;font-weight:700;color:#0b1220;
+    background:linear-gradient(150deg,var(--amber),#e0a94a);padding:6px 12px;border-radius:11px}
+
+  section{padding:46px 0;border-bottom:1px solid var(--line2);scroll-margin-top:78px}
+  .sec-h{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:20px;flex-wrap:wrap}
+  h2{font-size:clamp(22px,3.2vw,30px);margin:0;letter-spacing:-.3px}
+  .sec-h p{margin:0;color:var(--dim);font-size:14px;max-width:48ch}
+  .tnum{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;direction:ltr;unicode-bidi:isolate}
+
+  .chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+  .chip{cursor:pointer;font-family:inherit;font-size:14.5px;font-weight:600;background:var(--card);color:var(--txt);
+    border:1px solid var(--line2);padding:11px 8px;border-radius:14px;transition:.16s;text-align:center}
+  .chip small{display:block;font-size:11px;font-weight:500;color:var(--dim);margin-top:3px}
+  .chip:hover{border-color:rgba(255,196,107,.45);transform:translateY(-1px)}
+  .chip[aria-pressed="true"]{background:linear-gradient(160deg,rgba(255,196,107,.22),rgba(124,196,255,.16));
+    border-color:var(--amber);box-shadow:0 8px 22px rgba(255,196,107,.14)}
+  .chip[aria-pressed="true"] small{color:var(--amber2)}
+
+  .panel{background:var(--card);border:1px solid var(--line2);border-radius:var(--r);padding:20px}
+  .big-clock{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .big-clock .t{font-size:clamp(34px,7vw,58px);font-weight:800;letter-spacing:1px;color:var(--amber2);
+    font-variant-numeric:tabular-nums;direction:ltr}
+  .big-clock .d{color:var(--dim);font-size:15px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:16px}
+  .kv{background:var(--card2);border:1px solid var(--line2);border-radius:14px;padding:11px 13px}
+  .kv span{display:block;font-size:11.5px;color:var(--dim)}
+  .kv b{font-size:17px;color:var(--amber2);font-variant-numeric:tabular-nums}
+  .kv.dst-on{border-color:rgba(124,232,194,.45);background:rgba(124,232,194,.10)}
+  .kv.dst-on b{color:var(--mint)}
+
+  .tablewrap{margin-top:18px;overflow-x:auto;border:1px solid var(--line2);border-radius:16px}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:520px}
+  thead th{text-align:right;font-size:12px;font-weight:600;color:var(--dim);background:rgba(255,255,255,.035);
+    padding:11px 13px;border-bottom:1px solid var(--line2);white-space:nowrap}
+  tbody td{padding:10px 13px;border-bottom:1px solid rgba(255,255,255,.05);font-variant-numeric:tabular-nums}
+  tbody tr:last-child td{border-bottom:0}
+  tbody tr.on{background:rgba(255,196,107,.10)}
+  .plus{color:var(--mint)}
+  .minus{color:var(--rose)}
+
+  .conv{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .field{display:flex;flex-direction:column;gap:6px}
+  .field label{font-size:13px;color:var(--dim)}
+  input,select{font-family:inherit;font-size:15px;color:var(--txt);background:var(--card2);
+    border:1px solid var(--line2);border-radius:12px;padding:11px 12px;width:100%}
+  input[type=date],input[type=time]{direction:ltr;text-align:left}
+  .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  button.act{font-family:inherit;font-size:14.5px;font-weight:600;cursor:pointer;padding:12px 18px;border-radius:13px;
+    border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,196,107,.22),rgba(255,196,107,.06));color:var(--amber2)}
+  button.act:hover{border-color:var(--amber);color:#fff}
+  button.act.ghost{background:rgba(255,255,255,.03);color:var(--txt);border-color:var(--line2)}
+  .hint{font-size:12.5px;color:var(--dim);margin:12px 0 0}
+
+  .about{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}
+  .about p{color:var(--dim);margin:0 0 10px}
+  .note{background:rgba(124,196,255,.08);border:1px solid rgba(124,196,255,.28);border-radius:16px;padding:16px}
+  .note b{color:var(--sky)}
+  .note p{margin:6px 0 0;font-size:14px}
+  .note.a{background:rgba(255,196,107,.08);border-color:rgba(255,196,107,.28)}
+  .note.a b{color:var(--amber2)}
+
+  footer.site{padding:26px 0 34px}
+  .foot{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;color:var(--dim);font-size:13.5px}
+  .foot .who{display:flex;align-items:center;gap:10px;color:var(--txt);font-weight:600}
+
+  @media (max-width:900px){
+    .hero-in{grid-template-columns:1fr;padding:30px 0 26px}
+    .scene{height:290px;order:-1}
+    .conv{grid-template-columns:1fr 1fr}
+    .about{grid-template-columns:1fr}
+    nav.main{display:none}
+    .bar{height:58px}
+  }
+  @media (max-width:560px){
+    .conv{grid-template-columns:1fr}
+    .chips{grid-template-columns:repeat(2,1fr)}
+    section{padding:34px 0}
+  }
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap bar">
+    <div class="brand">
+      <div class="ak">AK</div>
+      <div>
+        <div class="nm">Eng Amer Karim</div>
+        <div class="id">AK125</div>
+      </div>
+    </div>
+    <nav class="main">
+      <a href="#now">الوقت الحالي</a>
+      <a href="#table">كل المدن</a>
+      <a href="#conv">المحوّل</a>
+      <a href="#about">عن المشروع</a>
+    </nav>
+    <button class="snd" id="sndBtn" aria-pressed="false" type="button"><span class="dot"></span><span id="sndTxt">صوت: مقفول</span></button>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap hero-in">
+    <div>
+      <span class="kicker">● مناطق زمنية · توقيت صيفي · محوّل لحظة</span>
+      <h1>توقيت<span>.</span> الوقت في أي مدينة<br>والفرق بالساعات</h1>
+      <p class="lead">اختار مدينة تشوف وقتها الحالي على ساعة بتتحرك كل ثانية، والفرق بينها وبين القاهرة، وهل التوقيت الصيفي شغال عندها. وفي جدول واحد كل المدن في نفس اللحظة، ومحوّل يحوّل وقت معيّن من مدينة لمدينة.</p>
+      <div class="stats">
+        <div class="stat"><b id="stCity">القاهرة</b><span>المدينة</span></div>
+        <div class="stat"><b id="stTime">—</b><span>الوقت عندها</span></div>
+        <div class="stat"><b id="stDiff">+0</b><span>الفرق عن القاهرة</span></div>
+      </div>
+    </div>
+    <div class="scene">
+      <div class="city-badge" id="cityBadge">القاهرة</div>
+      <svg viewBox="0 0 240 240" role="img" aria-label="ساعة تحليلية تعرض الوقت الحالي">
+        <circle cx="120" cy="120" r="104" fill="#0b1220" stroke="rgba(255,196,107,.35)" stroke-width="2"/>
+        <circle cx="120" cy="120" r="94" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
+        <g id="ticks" stroke="rgba(255,255,255,.28)" stroke-width="1.4"></g>
+        <text x="120" y="42" fill="#9fb0c4" font-size="11" text-anchor="middle">12</text>
+        <text x="120" y="206" fill="#9fb0c4" font-size="11" text-anchor="middle">6</text>
+        <text x="34" y="124" fill="#9fb0c4" font-size="11" text-anchor="middle">9</text>
+        <text x="206" y="124" fill="#9fb0c4" font-size="11" text-anchor="middle">3</text>
+        <line id="hHour" x1="120" y1="120" x2="120" y2="66" stroke="#ffe1ac" stroke-width="6" stroke-linecap="round"/>
+        <line id="hMin" x1="120" y1="120" x2="120" y2="46" stroke="#ffc46b" stroke-width="4" stroke-linecap="round"/>
+        <line id="hSec" x1="120" y1="132" x2="120" y2="40" stroke="#7cc4ff" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="120" cy="120" r="6" fill="#0b1220" stroke="#ffc46b" stroke-width="2"/>
+      </svg>
+      <div class="scene-cap" id="cap">القاهرة — بتتحدث كل ثانية</div>
+    </div>
+  </div>
+</div>
+
+<main>
+<section id="now">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>اختار المدينة</h2>
+      <p>12 مدينة، والوقت بيتحدث لحظيًا من بيانات المناطق الزمنية في متصفحك.</p>
+    </div>
+    <div class="chips" id="cityChips"></div>
+
+    <div class="panel" style="margin-top:16px">
+      <div class="big-clock">
+        <div class="t" id="bigTime">—</div>
+        <div class="d" id="bigDate">—</div>
+      </div>
+      <div class="cards">
+        <div class="kv"><span>المنطقة الزمنية</span><b id="kZone">—</b></div>
+        <div class="kv"><span>الإزاحة عن UTC</span><b id="kOffset">—</b></div>
+        <div class="kv"><span>الفرق عن القاهرة</span><b id="kDiff">—</b></div>
+        <div class="kv" id="kDstBox"><span>التوقيت الصيفي</span><b id="kDst">—</b></div>
+        <div class="kv"><span>الوقت في القاهرة</span><b id="kCairo">—</b></div>
+        <div class="kv"><span>الوقت في UTC</span><b id="kUtc">—</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="table">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>كل المدن دلوقتي</h2>
+      <p>نفس اللحظة، بس كل مدينة بساعتها. الضغط على أي صف يختارها فوق.</p>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>المدينة</th><th>الوقت</th><th>التاريخ</th><th>UTC</th><th>الفرق عن القاهرة</th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="conv">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>حوّل لحظة</h2>
+      <p>اكتب وقت في مدينة، وشوف نفس اللحظة في كل المدن التانية.</p>
+    </div>
+    <div class="panel">
+      <div class="conv">
+        <div class="field">
+          <label for="convCity">المدينة</label>
+          <select id="convCity"></select>
+        </div>
+        <div class="field">
+          <label for="convDate">التاريخ</label>
+          <input id="convDate" type="date">
+        </div>
+        <div class="field">
+          <label for="convTime">الوقت</label>
+          <input id="convTime" type="time" value="12:00">
+        </div>
+        <div class="field">
+          <label>&nbsp;</label>
+          <button class="act" id="convBtn" type="button">حوّل</button>
+        </div>
+      </div>
+      <div class="cards" id="convCards"></div>
+      <p class="hint" id="convHint">المحوّل بياخد الوقت كوقت محلي في المدينة المختارة، وبيطلّع نفس اللحظة في باقي المدن — بما في ذلك فروق التوقيت الصيفي في التاريخ اللي تختاره.</p>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sec-h"><h2>عن المشروع</h2><p>إزاي الصفحة بتعرف الوقت، وإيه حدودها.</p></div>
+    <div class="about">
+      <div>
+        <p>الصفحة بتستخدم قاعدة بيانات المناطق الزمنية اللي جوه المتصفح (Intl.DateTimeFormat مع timeZone)، ودي بتعرف فروق التوقيت والتوقيت الصيفي لكل منطقة — يعني لندن في الشتاء UTC+0 وفي الصيف UTC+1، وسيدني عكس نص الكورة في نفس اللحظة. مفيش أي حساب يدوي للتوقيت الصيفي، ومفيش أي سيرفر بيتسأل.</p>
+        <p>الساعة التحليلية في الأعلى بتاخد وقت المدينة المختارة، والعقارب بتتحرك كل ثانية. الجدول بيعرض كل المدن في نفس اللحظة، والمحوّل بيحوّل وقت محلي في مدينة معينة للحظة المكافئة في الباقي.</p>
+      </div>
+      <div>
+        <div class="note a">
+          <b>إيه اللي تقدر تعمله هنا</b>
+          <p>1. تشوف الوقت الحالي في 12 مدينة.<br>
+          2. تعرف الإزاحة عن UTC والفرق عن القاهرة.<br>
+          3. تشوف هل التوقيت الصيفي شغال.<br>
+          4. تختار لحظة وتحولها لكل المدن.<br>
+          5. تتابع الساعة التحليلية بالثانية.</p>
+        </div>
+        <div class="note" style="margin-top:12px">
+          <b>ملاحظة</b>
+          <p>الوقت بيجي من ساعة جهازك. لو ساعة جهازك مش مظبوطة، الأوقات كلها هتبقى منزاحة بنفس المقدار — الصفحة بتعرض اللحظة اللي الجهاز شايفها.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap foot">
+    <div class="who"><div class="ak" style="width:30px;height:30px;border-radius:9px;font-size:11px">AK</div><span>Eng Amer Karim · AK125</span></div>
+    <div>توقيت — الوقت في كل المدن ومحوّل اللحظة · <span id="yr">2026</span></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  var CITIES = [
+    {k:"cairo",  n:"القاهرة",      tz:"Africa/Cairo"},
+    {k:"riyadh", n:"الرياض",       tz:"Asia/Riyadh"},
+    {k:"dubai",  n:"دبي",          tz:"Asia/Dubai"},
+    {k:"doha",   n:"الدوحة",       tz:"Asia/Qatar"},
+    {k:"istanbul",n:"إستانبول",    tz:"Europe/Istanbul"},
+    {k:"london", n:"لندن",         tz:"Europe/London"},
+    {k:"paris",  n:"باريس",        tz:"Europe/Paris"},
+    {k:"berlin", n:"برلين",        tz:"Europe/Berlin"},
+    {k:"newyork",n:"نيويورك",      tz:"America/New_York"},
+    {k:"la",     n:"لوس أنجلوس",   tz:"America/Los_Angeles"},
+    {k:"tokyo",  n:"طوكيو",        tz:"Asia/Tokyo"},
+    {k:"sydney", n:"سيدني",        tz:"Australia/Sydney"}
+  ];
+
+  var $ = function(id){ return document.getElementById(id); };
+  var state = {key:"cairo", sound:false, timer:null};
+
+  function cityByKey(k){
+    for(var i=0;i<CITIES.length;i++){ if(CITIES[i].k === k) return CITIES[i]; }
+    return CITIES[0];
+  }
+
+  function partsIn(tz, date){
+    var dtf = new Intl.DateTimeFormat("en-US", {
+      timeZone: tz, hour12: false,
+      year:"numeric", month:"2-digit", day:"2-digit",
+      hour:"2-digit", minute:"2-digit", second:"2-digit"
+    });
+    var out = {}, ps = dtf.formatToParts(date);
+    ps.forEach(function(p){ if(p.type !== "literal") out[p.type] = p.value; });
+    if(out.hour === "24") out.hour = "00";
+    return {
+      y:+out.year, mo:+out.month, d:+out.day,
+      h:+out.hour, mi:+out.minute, s:+out.second
+    };
+  }
+
+  function offsetMinutes(tz, date){
+    var p = partsIn(tz, date);
+    var asUTC = Date.UTC(p.y, p.mo - 1, p.d, p.h, p.mi, p.s);
+    return Math.round((asUTC - date.getTime()) / 60000);
+  }
+
+  function isDST(tz, date){
+    var y = date.getUTCFullYear();
+    var jan = offsetMinutes(tz, new Date(Date.UTC(y, 0, 15, 12)));
+    var jul = offsetMinutes(tz, new Date(Date.UTC(y, 6, 15, 12)));
+    var now = offsetMinutes(tz, date);
+    return now === Math.max(jan, jul) && jan !== jul;
+  }
+
+  function fmtOffset(min){
+    var sign = min < 0 ? "−" : "+";
+    var a = Math.abs(min);
+    var h = Math.floor(a / 60), m = a % 60;
+    return "UTC" + sign + h + (m ? ":" + (m < 10 ? "0" + m : m) : "");
+  }
+
+  function pad(n){ return (n < 10 ? "0" : "") + n; }
+  function hhmmss(p){ return pad(p.h) + ":" + pad(p.mi) + ":" + pad(p.s); }
+  function hhmm(p){ return pad(p.h) + ":" + pad(p.mi); }
+  function ymd(p){ return p.y + "-" + pad(p.mo) + "-" + pad(p.d); }
+
+  var DAYS = ["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+
+  function diffHours(tz, baseTz, date){
+    return (offsetMinutes(tz, date) - offsetMinutes(baseTz, date)) / 60;
+  }
+
+  function diffText(h){
+    if(h === 0) return "نفس الوقت";
+    var s = h > 0 ? "+" : "−";
+    var a = Math.abs(h);
+    var hh = Math.floor(a), mm = Math.round((a - hh) * 60);
+    return s + hh + (mm ? ":" + (mm < 10 ? "0" + mm : mm) : "") + " ساعة";
+  }
+
+  function tick(){
+    var now = new Date();
+    var c = cityByKey(state.key);
+    var p = partsIn(c.tz, now);
+    var base = "Africa/Cairo";
+    var off = offsetMinutes(c.tz, now);
+    var diff = diffHours(c.tz, base, now);
+    var dst = isDST(c.tz, now);
+
+    $("stCity").textContent = c.n;
+    $("stTime").textContent = hhmm(p);
+    $("stDiff").textContent = (diff === 0 ? "±0" : (diff > 0 ? "+" + diff : diff)) + "";
+    $("cityBadge").textContent = c.n;
+    $("cap").textContent = c.n + " — " + hhmmss(p) + " (" + fmtOffset(off) + ")";
+
+    $("bigTime").textContent = hhmmss(p);
+    $("bigDate").textContent = DAYS[new Date(Date.UTC(p.y, p.mo - 1, p.d)).getUTCDay()] + " · " + ymd(p);
+    $("kZone").textContent = c.tz;
+    $("kOffset").textContent = fmtOffset(off);
+    $("kDiff").textContent = diffText(diff);
+    $("kDst").textContent = dst ? "شغال" : "مقفول";
+    $("kDstBox").className = "kv" + (dst ? " dst-on" : "");
+    $("kCairo").textContent = hhmm(p2(base, now));
+    $("kUtc").textContent = hhmm(partsIn("UTC", now));
+
+    // clock hands
+    var secDeg = p.s * 6, minDeg = p.mi * 6 + p.s * 0.1, hourDeg = (p.h % 12) * 30 + p.mi * 0.5;
+    $("hSec").style.transform = "rotate(" + secDeg + "deg)";
+    $("hMin").style.transform = "rotate(" + minDeg + "deg)";
+    $("hHour").style.transform = "rotate(" + hourDeg + "deg)";
+
+    renderTable(now);
+    document.querySelectorAll("#cityChips .chip").forEach(function(el){
+      el.setAttribute("aria-pressed", el.dataset.k === state.key ? "true" : "false");
+    });
+  }
+
+  function p2(tz, d){ return partsIn(tz, d); }
+
+  function renderTable(now){
+    var tb = $("tbody");
+    if(tb.childElementCount !== CITIES.length){
+      tb.innerHTML = "";
+      CITIES.forEach(function(c){
+        var tr = document.createElement("tr");
+        tr.dataset.k = c.k;
+        tr.style.cursor = "pointer";
+        tr.innerHTML = '<td>' + c.n + '</td><td class="tnum"></td><td class="tnum"></td><td class="tnum"></td><td></td>';
+        tr.addEventListener("click", function(){ selectCity(c.k); });
+        tb.appendChild(tr);
+      });
+    }
+    CITIES.forEach(function(c, i){
+      var tr = tb.children[i];
+      var p = partsIn(c.tz, now);
+      var off = offsetMinutes(c.tz, now);
+      var diff = diffHours(c.tz, "Africa/Cairo", now);
+      tr.children[1].textContent = hhmm(p);
+      tr.children[2].textContent = ymd(p);
+      tr.children[3].textContent = fmtOffset(off);
+      var dEl = tr.children[4];
+      dEl.textContent = diffText(diff);
+      dEl.className = diff > 0 ? "plus" : (diff < 0 ? "minus" : "");
+      tr.className = c.k === state.key ? "on" : "";
+    });
+  }
+
+  function selectCity(k){
+    state.key = k;
+    tick();
+    tickSound();
+  }
+
+  // ---------- converter ----------
+  function wallToUtc(tz, y, mo, d, h, mi){
+    var guess = Date.UTC(y, mo - 1, d, h, mi, 0);
+    var off1 = offsetMinutes(tz, new Date(guess));
+    var t1 = guess - off1 * 60000;
+    var off2 = offsetMinutes(tz, new Date(t1));
+    if(off2 !== off1){ t1 = guess - off2 * 60000; }
+    return new Date(t1);
+  }
+
+  function convert(){
+    var tz = cityByKey($("convCity").value).tz;
+    var dv = $("convDate").value, tv = $("convTime").value || "12:00";
+    if(!dv){ return; }
+    var dp = dv.split("-"), tp = tv.split(":");
+    var utc = wallToUtc(tz, +dp[0], +dp[1], +dp[2], +tp[0], +tp[1]);
+    var box = $("convCards");
+    box.innerHTML = "";
+    CITIES.forEach(function(c){
+      var p = partsIn(c.tz, utc);
+      var el = document.createElement("div");
+      el.className = "kv" + (c.tz === tz ? " dst-on" : "");
+      el.innerHTML = '<span>' + c.n + '</span><b class="tnum">' + hhmm(p) + "</b>" +
+        '<div style="font-size:11px;color:#9fb0c4" class="tnum">' + ymd(p) + "</div>";
+      box.appendChild(el);
+    });
+    var origin = partsIn(tz, utc);
+    $("convHint").textContent = "الوقت اللي كتبته: " + hhmm(origin) + " في " + cityByKey($("convCity").value).n + " (" + ymd(origin) + ") — وده نفس اللحظة في كل المدن اللي فوق.";
+  }
+
+  // ---------- sound ----------
+  var ac = null;
+  function tickSound(){
+    if(!state.sound) return;
+    try{
+      if(!ac){ var AC = window.AudioContext || window.webkitAudioContext; ac = new AC(); }
+      if(ac.state === "suspended"){ ac.resume(); }
+      var t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
+      o.type = "sine"; o.frequency.setValueAtTime(1200, t);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.08, t + 0.006);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
+      o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + 0.1);
+    }catch(e){}
+  }
+  function setSound(on){
+    state.sound = on;
+    $("sndBtn").setAttribute("aria-pressed", on ? "true" : "false");
+    $("sndTxt").textContent = on ? "صوت: مفتوح" : "صوت: مقفول";
+    if(on) tickSound();
+  }
+
+  // ---------- ticks on clock face ----------
+  (function(){
+    var g = $("ticks"), ns = "http://www.w3.org/2000/svg", i, a, x1, y1, x2, y2, ln;
+    for(i = 0; i < 60; i++){
+      a = (i * 6) * Math.PI / 180;
+      var r1 = (i % 5 === 0) ? 84 : 89;
+      x1 = 120 + Math.sin(a) * r1; y1 = 120 - Math.cos(a) * r1;
+      x2 = 120 + Math.sin(a) * 94; y2 = 120 - Math.cos(a) * 94;
+      ln = document.createElementNS(ns, "line");
+      ln.setAttribute("x1", x1.toFixed(1)); ln.setAttribute("y1", y1.toFixed(1));
+      ln.setAttribute("x2", x2.toFixed(1)); ln.setAttribute("y2", y2.toFixed(1));
+      ln.setAttribute("stroke-width", i % 5 === 0 ? "2" : "1");
+      g.appendChild(ln);
+    }
+  })();
+
+  // ---------- wiring ----------
+  var chips = $("cityChips");
+  CITIES.forEach(function(c){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.dataset.k = c.k;
+    b.setAttribute("aria-pressed", "false");
+    b.innerHTML = c.n + '<small class="tnum">' + fmtOffset(offsetMinutes(c.tz, new Date())) + '</small>';
+    b.addEventListener("click", function(){ selectCity(c.k); });
+    chips.appendChild(b);
+  });
+
+  var sel = $("convCity");
+  CITIES.forEach(function(c){
+    var o = document.createElement("option");
+    o.value = c.k; o.textContent = c.n;
+    sel.appendChild(o);
+  });
+  sel.value = "cairo";
+
+  (function(){
+    var now = new Date();
+    var p = partsIn("Africa/Cairo", now);
+    $("convDate").value = ymd(p);
+  })();
+
+  $("convBtn").addEventListener("click", function(){ convert(); tickSound(); });
+  ["convCity","convDate","convTime"].forEach(function(id){
+    $(id).addEventListener("change", convert);
+  });
+  $("sndBtn").addEventListener("click", function(){ setSound(!state.sound); });
+  $("yr").textContent = new Date().getFullYear();
+
+  tick();
+  convert();
+  state.timer = setInterval(tick, 1000);
+
+  // verification hook
+  window.__tawqit = {
+    now: function(){
+      var now = new Date();
+      var out = {utc: hhmm(partsIn("UTC", now))};
+      CITIES.forEach(function(c){
+        var p = partsIn(c.tz, now);
+        out[c.k] = {
+          time: hhmm(p), date: ymd(p),
+          offset: fmtOffset(offsetMinutes(c.tz, now)),
+          diffFromCairo: diffHours(c.tz, "Africa/Cairo", now),
+          dst: isDST(c.tz, now)
+        };
+      });
+      return out;
+    },
+    select: function(k){ selectCity(k); return {selected: state.key, shown: $("bigTime").textContent, zone: $("kZone").textContent}; },
+    convertAt: function(cityKey, iso){
+      var c = cityByKey(cityKey);
+      var d = new Date(iso);
+      var p = partsIn(c.tz, d);
+      var res = {from: c.n, wall: hhmm(p) + " " + ymd(p)};
+      CITIES.forEach(function(x){ res[x.k] = hhmm(partsIn(x.tz, d)); });
+      return res;
+    },
+    convert: convert
+  };
+})();
+</script>
+</body>
+</html>
